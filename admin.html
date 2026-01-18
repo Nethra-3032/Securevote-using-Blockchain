@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- REQUIRED FOR DOWNLOADS -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+
+<body onload="renderCandidates();renderWinner();">
+
+<div class="container">
+  <h2>Admin Dashboard</h2>
+
+  <input id="electionName" placeholder="Election Name">
+  <button onclick="startElection()">Start Election</button>
+
+  <input id="candidate" placeholder="Candidate Name">
+  <button onclick="addCandidate()">Add Candidate</button>
+
+  <ul id="candidates"></ul>
+
+  <button onclick="endVoting()">End Voting</button>
+  <button onclick="downloadVoterList()">Download Voter List</button>
+  <button onclick="downloadElectionHistory()">Download Election History</button>
+
+  <h3 id="winnerText"></h3>
+  <button onclick="viewHistory()">View Past Winners</button>
+  <div id="historyBox"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+
+

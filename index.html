@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SecureVote Login</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h2>🗳 SecureVote</h2>
+
+  <button onclick="connectWallet()">Connect MetaMask</button>
+  <p id="wallet">Wallet Not Connected</p>
+
+  <h3>Voter Registration</h3>
+  <input id="r_name" placeholder="Name">
+  <input id="r_mobile" placeholder="Mobile">
+  <input id="r_pass" type="password" placeholder="Password">
+  <button onclick="registerVoter()">Register</button>
+
+  <h3>Login</h3>
+  <select id="roleSelect">
+    <option value="voter">Voter</option>
+    <option value="admin">Admin</option>
+  </select>
+
+  <input id="l_mobile" placeholder="Mobile / Admin name">
+  <input id="l_pass" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+  window.addEventListener("load", async () => {
+    if (window.ethereum) {
+      const accounts = await ethereum.request({ method: "eth_accounts" });
+      wallet.innerText = accounts.length
+        ? "Wallet Connected: " + accounts[0]
+        : "Wallet Not Connected";
+    }
+  });
+</script>
+
+</body>
+</html>
+
